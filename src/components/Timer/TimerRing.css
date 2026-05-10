@@ -1,0 +1,54 @@
+.timer-ring-wrap {
+  position: relative;
+  width: 260px;
+  height: 260px;
+}
+
+.timer-ring-svg {
+  transform: rotate(-90deg);
+  display: block;
+}
+
+.ring-bg {
+  fill: none;
+  stroke: var(--color-border);
+  stroke-width: 10;
+}
+
+.ring-progress {
+  fill: none;
+  stroke-width: 10;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.8s linear, stroke 0.4s ease;
+}
+
+.ring-progress--work  { stroke: var(--color-work); }
+.ring-progress--break { stroke: var(--color-break); }
+.ring-progress--long  { stroke: var(--color-long); }
+
+.timer-display {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.time-text {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 58px;
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -2px;
+  color: var(--color-text-primary);
+}
+
+.mode-label {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}

@@ -1,0 +1,18 @@
+.session-dots {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.session-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1.5px solid var(--color-accent);
+  background: transparent;
+  transition: background 0.3s;
+}
+
+.session-dot--filled {
+  background: var(--color-accent);
+}

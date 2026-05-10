@@ -1,0 +1,108 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300&display=swap');
+
+/* ── Design tokens ─────────────────────────────────────── */
+:root {
+  --color-work:  #00ff3c;
+  --color-break: #00ffbb;
+  --color-long:  #006eff;
+
+  /* Default accent = work mode; overridden by .app--* */
+  --color-accent: var(--color-work);
+
+  --color-bg:             #FAFAF8;
+  --color-surface:        #F2F0EB;
+  --color-border:         rgba(0, 0, 0, 0.10);
+  --color-text-primary:   #1A1A18;
+  --color-text-secondary: #6B6B67;
+}
+
+/* Accent switches per mode */
+.app--work  { --color-accent: var(--color-work); }
+.app--break { --color-accent: var(--color-break); }
+.app--long  { --color-accent: var(--color-long); }
+
+/* Dark mode */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg:             #18181A;
+    --color-surface:        #222224;
+    --color-border:         rgba(255, 255, 255, 0.10);
+    --color-text-primary:   #F0EFE8;
+    --color-text-secondary: #8A8A86;
+  }
+}
+
+/* ── Reset ─────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── App shell ─────────────────────────────────────────── */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem 1.25rem 3rem;
+  transition: background 0.4s ease;
+}
+
+.app-header {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.app-title {
+  font-family: arial, Arial, Helvetica, sans-serif;
+  font-size: 28px;
+  font-weight: 300;
+  letter-spacing: -0.5px;
+  color: var(--color-text-primary);
+}
+
+.app-main {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* ── Timer section ─────────────────────────────────────── */
+.timer-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+/* ── Notification bar ──────────────────────────────────── */
+.notification-bar {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-align: center;
+  padding: 7px 16px;
+  border-radius: 20px;
+  margin-bottom: 1.25rem;
+  background: color-mix(in srgb, var(--color-accent) 12%, transparent);
+  color: var(--color-accent);
+  min-height: 30px;
+  transition: background 0.4s, color 0.4s;
+}
+
+/* ── Responsive ────────────────────────────────────────── */
+@media (max-width: 400px) {
+  .app-title { font-size: 22px; }
+  .time-text  { font-size: 46px !important; }
+}

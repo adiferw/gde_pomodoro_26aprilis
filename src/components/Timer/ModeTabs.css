@@ -1,0 +1,29 @@
+.mode-tabs {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.mode-tab {
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1.5px solid var(--color-border);
+  background: transparent;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  color: var(--color-text-secondary);
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+
+.mode-tab:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.mode-tab--active.mode-tab--work  { background: var(--color-work);  border-color: var(--color-work);  color: #fff; }
+.mode-tab--active.mode-tab--break { background: var(--color-break); border-color: var(--color-break); color: #fff; }
+.mode-tab--active.mode-tab--long  { background: var(--color-long);  border-color: var(--color-long);  color: #fff; }
